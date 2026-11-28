@@ -6,9 +6,11 @@
 
 需要 JDK 17、Maven 3.6 以上和 Node.js 20 以上。数据库使用 H2 文件模式，属于关系型数据库；数据保存在 `backend/data/`，重启不会丢失。建表脚本见 `数据库脚本.sql`，启动时会自动建表。首次运行需要联网下载 Maven 和 npm 依赖。
 
-1. 在 `backend` 目录执行 `mvn spring-boot:run`，后端监听 18080 端口。
+1. 在 `backend` 目录确认 `mvn -version` 显示 Java 17，然后执行 `mvn package -DskipTests`，打包成功后执行 `java -jar target/user-demo-1.0.0.jar`。后端监听 18080 端口。Windows 如果 `java` 指向其他版本，使用 `%JAVA_HOME%\bin\java.exe -jar target\user-demo-1.0.0.jar`。
 2. 在 `frontend` 目录执行 `npm install`，然后执行 `npm run dev`。
 3. 打开终端显示的地址（通常是 http://localhost:5173）。前端开发服务器将 `/api` 请求代理到后端，Cookie 用于保持会话。
+
+在 Windows 的中文项目路径下，`mvn spring-boot:run` 可能无法找到主类；上面的打包启动方式已在本机验证。
 
 测试账号：系统不预置账号，请在注册页面自行注册，例如登录名 `test001`、昵称 `小吴`、密码 `test1234`，再用该账号登录。不要在公开环境使用此示例密码。
 
@@ -34,14 +36,24 @@
 开发过程中使用 AI 编程助手辅助，包含需求梳理、代码与文档整理。
 
 
-## 本机启动提示
+## 本机启动提示（Windows CMD）
 
-本机已安装 JDK 17，IntelliJ IDEA 自带 Maven，但 `JAVA_HOME` 当前指向 JDK 8。可在后端 PowerShell 窗口临时指定 JDK 17 后启动：
+本机的 `JAVA_HOME` 原先指向 Java 8，打开新的 CMD 窗口后，在后端目录依次运行：
 
-```powershell
-$env:JAVA_HOME = 'C:\Program Files\Java\jdk-17.0.18.8-hotspot'
-& 'D:\hgghidea\IntelliJ IDEA 2025.3.1\plugins\maven\lib\maven3\bin\mvn.cmd' spring-boot:run
+```bat
+set "JAVA_HOME=C:\Program Files\Java\jdk-17.0.18.8-hotspot"
+cd /d "D:\wd\ChatGPT\人\24软件工程一班-20241819401003-吴雨航-期中作业\backend"
+mvn -version
+mvn package -DskipTests
+"%JAVA_HOME%\bin\java.exe" -jar target\user-demo-1.0.0.jar
 ```
 
-其他电脑请按实际安装位置配置 JDK 和 Maven。前端在另一个终端运行 `npm install` 和 `npm run dev`。
+`mvn -version` 应显示 Java 17。保持后端窗口打开，另开 CMD 窗口启动前端：
 
+```bat
+cd /d "D:\wd\ChatGPT\人\24软件工程一班-20241819401003-吴雨航-期中作业\frontend"
+npm install
+npm run dev
+```
+
+其他电脑请按实际安装位置配置 JDK 17 和 Maven。若端口被占用，请先关闭占用端口的对应程序。
